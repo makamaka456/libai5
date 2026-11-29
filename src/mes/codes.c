@@ -1054,18 +1054,6 @@ struct mes_code_tables kawarazakike_tables = {
 	[0xFF] = MES_EXPR_END, \
 }
 
-struct mes_code_tables nonomura_tables = {
-	.stmt_op_to_int = NONOMURA_STMT_OP_TO_INT,
-	.int_to_stmt_op = NONOMURA_INT_TO_STMT_OP,
-	.expr_op_to_int = NONOMURA_EXPR_OP_TO_INT,
-	.int_to_expr_op = NONOMURA_INT_TO_EXPR_OP,
-	.sysvar16_to_int = DEFAULT_SYSVAR16_TO_INT,
-	.int_to_sysvar16 = DEFAULT_INT_TO_SYSVAR16,
-	.sysvar32_to_int = DEFAULT_SYSVAR32_TO_INT,
-	.int_to_sysvar32 = DEFAULT_INT_TO_SYSVAR32,
-	.system = &mes_sys_none,
-	.util = &mes_util_none,
-};
 
 // }}} nonomura byouin
 // {{{ hana to hebi
@@ -1177,6 +1165,20 @@ struct mes_code_tables hanahebi_tables = {
 	.util = &mes_util_none,
 };
 // }}} hana to hebi
+
+// nonomura byouin: same system variable layout as hana to hebi (verified N1-2)
+struct mes_code_tables nonomura_tables = {
+	.stmt_op_to_int = NONOMURA_STMT_OP_TO_INT,
+	.int_to_stmt_op = NONOMURA_INT_TO_STMT_OP,
+	.expr_op_to_int = NONOMURA_EXPR_OP_TO_INT,
+	.int_to_expr_op = NONOMURA_INT_TO_EXPR_OP,
+	.sysvar16_to_int = HANAHEBI_SYSVAR16_TO_INT,
+	.int_to_sysvar16 = HANAHEBI_INT_TO_SYSVAR16,
+	.sysvar32_to_int = HANAHEBI_SYSVAR32_TO_INT,
+	.int_to_sysvar32 = HANAHEBI_INT_TO_SYSVAR32,
+	.system = &mes_sys_none,
+	.util = &mes_util_none,
+};
 
 struct mes_code_tables mes_code_tables = {
 	.stmt_op_to_int = DEFAULT_STMT_OP_TO_INT,
