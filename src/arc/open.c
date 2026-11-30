@@ -116,6 +116,8 @@ static bool arc_get_metadata(FILE *fp, struct arc_metadata *meta_out)
 
 	if (!arc_get_size_and_count(fp, &meta))
 		return false;
+	bool kakyuusei = false;
+	long entries_pos = ftell(fp);
 
 	// check for game-specific cipher
 	switch (ai5_target_game) {
@@ -126,11 +128,11 @@ static bool arc_get_metadata(FILE *fp, struct arc_metadata *meta_out)
 		*meta_out = meta;
 		return true;
 	case GAME_KAKYUUSEI:
-		meta.entry_size = 20;
-		meta.name_length = 12;
-		meta.scheme = ARCHIVE_SCHEME_GAME_SPECIFIC;
-		*meta_out = meta;
-		return true;
+		// the original release has its own index format; the 2008 Windows
+		// release (and its Korean translation) uses the typical cipher:
+		// try that first, below
+		kakyuusei = true;
+		break;
 	case GAME_KISAKU_ANIM:
 		meta.entry_size = 272;
 		meta.name_length = 260;
@@ -205,6 +207,15 @@ static bool arc_get_metadata(FILE *fp, struct arc_metadata *meta_out)
 			break;
 		}
 next:
+	}
+	if (!meta.name_length && kakyuusei) {
+		if (fseek(fp, entries_pos, SEEK_SET))
+			return false;
+		meta.entry_size = 20;
+		meta.name_length = 12;
+		meta.scheme = ARCHIVE_SCHEME_GAME_SPECIFIC;
+		*meta_out = meta;
+		return true;
 	}
 	if (!meta.name_length)
 		return false;
