@@ -33,6 +33,7 @@ ai5_sources = [
   'src/cg/gpx.c',
   'src/cg/g16_24_32.c',
   'src/cg/gcc.c',
+  'src/cg/mmo.c',
   'src/cg/png.c',
   'src/game.c',
   'src/lzss.c',

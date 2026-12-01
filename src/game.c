@@ -32,6 +32,7 @@ struct ai5_game ai5_games[] = {
 	{ "hanahebi",       GAME_HANAHEBI,       "花と蛇" },
 	{ "isaku",          GAME_ISAKU,          "遺作 リニューアル" },
 	{ "kakyuusei",      GAME_KAKYUUSEI,      "下級生" },
+	{ "kakyuusei2008",  GAME_KAKYUUSEI2008,  "下級生 (2008)" },
 	{ "kawarazakike",   GAME_KAWARAZAKIKE,   "河原崎家の一族" },
 	{ "kisaku",         GAME_KISAKU,         "鬼作" },
 	{ "kisaku-anim",    GAME_KISAKU_ANIM,    "鬼作 アニメーション追加完全版" },

@@ -1215,6 +1215,7 @@ static struct mes_code_tables *get_code_tables(enum ai5_game_id id)
 	case GAME_KAWARAZAKIKE:
 		return &kawarazakike_tables;
 	case GAME_NONOMURA:
+	case GAME_KAKYUUSEI2008:
 		return &nonomura_tables;
 	case GAME_HANAHEBI:
 		return &hanahebi_tables;

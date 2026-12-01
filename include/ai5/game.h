@@ -20,6 +20,7 @@
 #include <stdbool.h>
 
 enum ai5_game_id {
+	GAME_KAKYUUSEI2008,  // 2008-07-18 release (Windows XP, Korean fan translation supported)
 	GAME_KISAKU_ANIM,    // 2011-04-28 release (animated complete edition)
 	GAME_DOUKYUUSEI2_DL, // 2007-07-06 release
 	GAME_HANAHEBI,       // 2005-07-29 release (Korean fan translation supported)
@@ -65,7 +66,8 @@ static inline bool game_is_aiwin(void)
 // games using the Nonomura Byouin (2003) script format
 static inline bool game_is_nonomura_vm(void)
 {
-	return ai5_target_game == GAME_NONOMURA || ai5_target_game == GAME_HANAHEBI;
+	return ai5_target_game == GAME_NONOMURA || ai5_target_game == GAME_HANAHEBI
+		|| ai5_target_game == GAME_KAKYUUSEI2008;
 }
 
 extern struct ai5_game ai5_games[AI5_NR_GAME_IDS];

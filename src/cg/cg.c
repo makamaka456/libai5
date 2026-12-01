@@ -35,6 +35,7 @@ static struct cg *_cg_load(uint8_t *data, size_t size, enum cg_type type)
 	case CG_TYPE_PNG: return png_decode(data, size);
 	case CG_TYPE_GPX: return gpx_decode(data, size);
 	case CG_TYPE_GPR: return gpr_decode(data, size);
+	case CG_TYPE_MMO: return mmo_decode(data, size);
 	}
 	ERROR("invalid CG type: %d", type);
 }
@@ -60,6 +61,7 @@ enum cg_type cg_type_from_name(const char *name)
 	if (!strcasecmp(ext, "gpx")) return CG_TYPE_GPX;
 	if (!strcasecmp(ext, "gpr")) return CG_TYPE_GPR;
 	if (!strcasecmp(ext, "png")) return CG_TYPE_PNG;
+	if (!strcasecmp(ext, "mmo")) return CG_TYPE_MMO;
 	return -1;
 }
 

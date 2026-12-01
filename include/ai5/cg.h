@@ -34,6 +34,7 @@ enum cg_type {
 	CG_TYPE_GPR,
 	CG_TYPE_GPX,
 	CG_TYPE_PNG,
+	CG_TYPE_MMO,
 	//CG_TYPE_BMP,
 };
 
@@ -79,6 +80,7 @@ struct cg *png_decode(uint8_t *data, size_t size);
 struct cg *gcc_decode(uint8_t *data, size_t size);
 struct cg *gpx_decode(uint8_t *data, size_t size);
 struct cg *gpr_decode(uint8_t *data, size_t size);
+struct cg *mmo_decode(uint8_t *data, size_t size);
 
 bool gxx_write(struct cg *cg, FILE *out, unsigned bpp);
 bool png_write(struct cg *cg, FILE *out);
